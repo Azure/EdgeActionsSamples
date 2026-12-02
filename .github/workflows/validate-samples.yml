@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  EDGEACTION_IMAGE: mcr.microsoft.com/azurefrontdooredgeactions/edgeactiondev@sha256:ea8f39b9f7339bf86ff1f807e9b38e3417f8912d945fd43bd49932845896e79d
+  EDGEACTION_IMAGE: mcr.microsoft.com/azurefrontdooredgeactions/edgeactiondev:latest
 
 jobs:
   test:
