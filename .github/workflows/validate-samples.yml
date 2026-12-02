@@ -1,16 +1,45 @@
 name: Validate samples
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - "src/edgeactions-js/**"
-      - "scripts/build-samples-index.mjs"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  EDGEACTION_IMAGE: mcr.microsoft.com/azurefrontdooredgeactions/edgeactiondev:latest
+
 jobs:
-  validate:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run edgeaction test on each sample
+        run: |
+          docker run --rm --device /dev/kvm \
+            -v "$GITHUB_WORKSPACE/src/edgeactions-js:/samples" \
+            --entrypoint bash "$EDGEACTION_IMAGE" -c '
+              failed=()
+              for dir in /samples/*/; do
+                name=$(basename "$dir")
+                echo "::group::$name"
+                if ! edgeaction test -p "$dir"; then
+                  failed+=("$name")
+                  echo "::error title=edgeaction test failed::$name"
+                fi
+                echo "::endgroup::"
+              done
+              if [ ${#failed[@]} -ne 0 ]; then
+                echo "Failed samples: ${failed[*]}"
+                exit 1
+              fi
+            '
+
+  metadata:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
