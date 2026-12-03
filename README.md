@@ -20,18 +20,15 @@ This repo hosts sample code for Edge Actions at https://github.com/Azure/EdgeAct
 
 ## Adding a sample
 
-1. Create `src/edgeactions-js/<sample-id>/` with `edge_action.js` and a `test_input.json` (or `test_cases.json`).
+1. Create `src/edgeactions-js/<sample-id>/` (lowercase, hyphen-separated) with `edge_action.js` and either `test_input.json` with `test_expected.json`, or `test_cases.json`.
 2. Add a `sample.json`:
    ```json
    {
      "$schema": "../sample.schema.json",
      "title": "Add a response header",
-     "description": "Sets the response status to 200 and adds a custom response header.",
-     "category": "headers",
-     "tags": ["response-headers"]
+     "description": "Sets the response status to 200 and adds a custom response header."
    }
    ```
-   `category` is the gallery filter and must be one of the values in `src/edgeactions-js/sample.schema.json`. Omit it if none fits. `tags` are optional search keywords. Reuse existing tags where possible.
 3. Run `node scripts/build-samples-index.mjs` to validate, then open a PR.
 
 ## Contributing
