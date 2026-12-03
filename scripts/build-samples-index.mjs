@@ -16,9 +16,10 @@ const errors = [];
 const samples = [];
 
 for (const id of fs.readdirSync(root).sort()) {
-    if (!exists(id, "edge_action.js")) continue;
+    if (!fs.statSync(path.join(root, id)).isDirectory()) continue;
     const fail = (msg) => errors.push(`${id}: ${msg}`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) fail("directory name must be lowercase words separated by hyphens");
+    if (!exists(id, "edge_action.js")) { fail("missing edge_action.js"); continue; }
     if (!exists(id, "sample.json")) { fail("missing sample.json"); continue; }
 
     let meta, test;
@@ -29,7 +30,7 @@ for (const id of fs.readdirSync(root).sort()) {
             : readJson(id, "test_cases.json").test_cases[0];
     } catch (e) { fail(e.message); continue; }
 
-    const unknown = Object.keys(meta).filter((key) => !(key in schema.properties));
+    const unknown = Object.keys(meta).filter((key) => !Object.hasOwn(schema.properties, key));
     if (unknown.length) fail(`unknown sample.json properties: ${unknown.join(", ")}`);
     for (const key of schema.required) {
         if (typeof meta[key] !== "string" || !meta[key].trim()) fail(`${key} is required`);
