@@ -1,5 +1,5 @@
 {
   "$schema": "../sample.schema.json",
-  "title": "A/B experimentation",
-  "description": "Routes opted-in mobile requests to an experimental origin."
+  "title": "Run an A/B experiment",
+  "description": "Sends mobile requests that opt in with the x-allow-experiment header to an experimental origin."
 }

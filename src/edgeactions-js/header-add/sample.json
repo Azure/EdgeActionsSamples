@@ -1,5 +1,5 @@
 {
   "$schema": "../sample.schema.json",
   "title": "Add a response header",
-  "description": "Sets the response status to 200 and adds a custom response header."
+  "description": "Adds a custom header to the response and sets the status code to 200."
 }
