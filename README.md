@@ -18,6 +18,19 @@ Edge actions can be setup and consumed using Azure portal.
 
 This repo hosts sample code for Edge Actions at https://github.com/Azure/EdgeActionsSamples/tree/main/src/edgeactions-js
 
+## Adding a sample
+
+1. Create `src/edgeactions-js/<sample-id>/` (lowercase, hyphen-separated) with `edge_action.js` and either `test_input.json` with `test_expected.json`, or `test_cases.json`.
+2. Add a `sample.json`:
+   ```json
+   {
+     "$schema": "../sample.schema.json",
+     "title": "Add a response header",
+     "description": "Sets the response status to 200 and adds a custom response header."
+   }
+   ```
+3. Run `node scripts/build-samples-index.mjs` to validate, then open a PR.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a

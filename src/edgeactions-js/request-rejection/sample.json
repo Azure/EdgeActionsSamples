@@ -1,0 +1,5 @@
+{
+  "$schema": "../sample.schema.json",
+  "title": "Block requests by country",
+  "description": "Returns 403 Forbidden for requests from one country (the United Kingdom in this example)."
+}

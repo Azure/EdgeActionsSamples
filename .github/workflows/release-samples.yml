@@ -1,0 +1,36 @@
+name: Release samples index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/edgeactions-js/**"
+      - "scripts/build-samples-index.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-samples
+
+jobs:
+  validate:
+    uses: ./.github/workflows/validate-samples.yml
+
+  release:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/build-samples-index.mjs samples-index.json
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="samples-${GITHUB_SHA::7}"
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" samples-index.json --target "$GITHUB_SHA" --notes "Samples index built from $GITHUB_SHA."
