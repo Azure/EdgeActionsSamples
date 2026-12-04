@@ -2,12 +2,10 @@ name: Release samples index
 
 on:
   push:
-    # TEMPORARY: the feature branch and workflow path are included to test the release end to end. Revert before merging.
-    branches: [main, antonzheng-microsoft-samples-index-release]
+    branches: [main]
     paths:
       - "src/edgeactions-js/**"
       - "scripts/build-samples-index.mjs"
-      - ".github/workflows/release-samples.yml"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +16,7 @@ concurrency:
 
 jobs:
   release:
-    # TEMPORARY: restore `if: github.ref == 'refs/heads/main'` before merging.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
