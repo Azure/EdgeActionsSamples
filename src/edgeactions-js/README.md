@@ -11,23 +11,25 @@ function handler(event) {
 
 ## EdgeActionEvent
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `request` | `HttpRequest` | The HTTP request being processed. |
-| `response` | `HttpResponse` | The HTTP response. Modify this to set response headers or body. |
-| `origin_data` | `CdnOrigin[]` | List of available CDN origins for the request's route. |
-| `hook_point` | `number` | Indicates where in the request lifecycle the action is executing. See [Hook Points](#hook-points). |
-| `context` | `{ [key: string]: string }` | A key-value map storing context such as server variables, client country, and date/time of invocation. |
-| `origin` | `OriginSelection` | Controls which origin the request is routed to. See [OriginSelection](#originselection). |
+Changes to fields marked **No** in the Writable column are ignored.
+
+| Field | Type | Writable | Description |
+|-------|------|----------|-------------|
+| `request` | `HttpRequest` | Some fields | The HTTP request being processed. |
+| `response` | `HttpResponse` | Yes | The HTTP response. Modify this to set response headers. |
+| `origin_data` | `CdnOrigin[]` | No | List of available CDN origins for the request's route. |
+| `hook_point` | `number` | No | Indicates where in the request lifecycle the action is executing. See [Hook Points](#hook-points). |
+| `context` | `{ [key: string]: string }` | No | A key-value map storing context such as server variables, client country, and date/time of invocation. |
+| `origin` | `OriginSelection` | Yes | Controls which origin the request is routed to. See [OriginSelection](#originselection). |
 
 ## HttpRequest
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `uri` | `string` | The request URI path (e.g., `/api/resource`). |
-| `method` | `string` | The HTTP method (e.g., `GET`, `POST`, `PUT`, `DELETE`). |
-| `query_string` | `string` | The raw query string from the request URL. Does not include the leading '?' |
-| `headers` | `{ [key: string]: string }` | Dictionary of HTTP request headers. Add, modify, or remove headers to control what is forwarded to the origin. Key is *lowercase* header name. |
+| Field | Type | Writable | Description |
+|-------|------|----------|-------------|
+| `uri` | `string` | Yes | The request URI path (e.g., `/api/resource`). |
+| `method` | `string` | No | The HTTP method (e.g., `GET`, `POST`, `PUT`, `DELETE`). |
+| `query_string` | `string` | No | The raw query string from the request URL. Does not include the leading '?' |
+| `headers` | `{ [key: string]: string }` | Yes | Dictionary of HTTP request headers. Add, modify, or remove headers to control what is forwarded to the origin. Key is *lowercase* header name. |
 
 ## HttpResponse
 

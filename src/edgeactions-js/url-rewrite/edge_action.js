@@ -7,7 +7,8 @@
  * 1. Redirecting old paths to new paths
  * 2. Removing trailing slashes
  * 3. Converting old product URLs to new format
- * 4. Query parameter manipulation
+ * 4. Rewriting category pages
+ * 5. Normalizing file extensions
  * 
  * @param {import("./edge_actions").EdgeActionEvent} event - The event object containing request and response
  * @returns {import("./edge_actions").EdgeActionEvent} - The modified event object
@@ -15,9 +16,8 @@
 function handler(event) {
     const request = event.request;
     let uri = request.uri;
-    let queryString = request.query_string;
     
-    console.log(`Original URI: ${uri}, Query: ${queryString}`);
+    console.log(`Original URI: ${uri}`);
     
     // Example 1: Rewrite /old-blog/* to /blog/*
     // Pattern: /old-blog/article-name -> /blog/article-name
@@ -59,30 +59,10 @@ function handler(event) {
         console.log(`Removed HTML extension: ${uri}`);
     }
     
-    // Example 6: Query string manipulation
-    // Remove tracking parameters (utm_* parameters)
-    if (queryString) {
-        const pairs = queryString.split('&');
-        const filteredPairs = [];
-        
-        for (let i = 0; i < pairs.length; i++) {
-            const pair = pairs[i];
-            const key = pair.split('=')[0];
-            // Keep only non-utm parameters
-            if (!/^utm_/.test(key)) {
-                filteredPairs.push(pair);
-            }
-        }
-        
-        queryString = filteredPairs.join('&');
-        console.log(`Cleaned query string: ${queryString}`);
-    }
-    
-    // Apply the rewritten URI and query string
+    // Apply the rewritten URI
     request.uri = uri;
-    request.query_string = queryString;
     
-    console.log(`Final URI: ${uri}, Final Query: ${queryString}`);
+    console.log(`Final URI: ${uri}`);
     
     return event;
 }
